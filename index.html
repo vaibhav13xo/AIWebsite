@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Project Cycle — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a1a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 4px; }
+
+    #particles {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(100,120,255,0.3), transparent);
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1040 30%, #0a0a2a 60%, #100020 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(80,60,255,0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 20%, rgba(255,60,180,0.1) 0%, transparent 50%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.5rem 1.2rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem; backdrop-filter: blur(10px);
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #a88bff 40%, #6dd5ed 70%, #ff6fd8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.05; margin-bottom: 0.75rem;
+    }
+    .hero .subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,0.5);
+      margin-bottom: 3rem;
+    }
+
+    /* ── NAV CARD ── */
+    .nav-card {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 900px; width: 100%;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .nav-card h2 {
+      font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: rgba(255,255,255,0.4);
+      margin-bottom: 1.75rem; text-align: center;
+    }
+    .stage-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .stage-links a {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 16px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s;
+    }
+    .stage-links a:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .stage-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .stage-info h3 {
+      font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem;
+    }
+    .stage-info p {
+      font-size: 0.78rem; color: rgba(255,255,255,0.4);
+    }
+    .sl-1 .stage-num { background: rgba(255,107,107,0.15); color: #ff6b6b; }
+    .sl-1:hover { border-color: rgba(255,107,107,0.3); }
+    .sl-1 h3 { color: #ff6b6b; }
+    .sl-2 .stage-num { background: rgba(72,202,228,0.15); color: #48cae4; }
+    .sl-2:hover { border-color: rgba(72,202,228,0.3); }
+    .sl-2 h3 { color: #48cae4; }
+    .sl-3 .stage-num { background: rgba(255,213,79,0.15); color: #ffd54f; }
+    .sl-3:hover { border-color: rgba(255,213,79,0.3); }
+    .sl-3 h3 { color: #ffd54f; }
+    .sl-4 .stage-num { background: rgba(106,176,76,0.15); color: #6ab04c; }
+    .sl-4:hover { border-color: rgba(106,176,76,0.3); }
+    .sl-4 h3 { color: #6ab04c; }
+    .sl-5 .stage-num { background: rgba(187,134,252,0.15); color: #bb86fc; }
+    .sl-5:hover { border-color: rgba(187,134,252,0.3); }
+    .sl-5 h3 { color: #bb86fc; }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.3); font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; animation: bounce 2s infinite;
+      z-index: 2;
+    }
+    .scroll-indicator svg { width: 22px; height: 22px; }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+    /* ── CREATOR SECTION ── */
+    .creator {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, #0a0a1a 0%, #0d0d24 40%, #0a0a1a 100%);
+    }
+    .creator-inner {
+      max-width: 1000px; width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .creator-avatar {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .creator-avatar .ring {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c5ce7, #a855f7, #6dd5ed, #ff6fd8);
+      padding: 4px;
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .creator-avatar .inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: #0a0a1a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; font-weight: 900;
+      background: linear-gradient(135deg, #0a0a1a, #1a1040);
+      color: #6c5ce7;
+      border: 2px solid rgba(255,255,255,0.05);
+    }
+    .creator-avatar .inner span {
+      background: linear-gradient(135deg, #a88bff, #6dd5ed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 4rem;
+    }
+    .creator-content h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .creator-content h2 span {
+      background: linear-gradient(135deg, #a88bff, #6dd5ed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .creator-content .tagline {
+      display: inline-block;
+      background: rgba(108,92,231,0.15);
+      color: #a88bff;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+    .creator-content p {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+    .creator-interests {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .interest {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.82rem; color: rgba(255,255,255,0.6);
+      transition: all 0.3s;
+    }
+    .interest:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+    .interest .emoji { font-size: 1rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-card { padding: 1.5rem; }
+      .stage-links { grid-template-columns: 1fr; }
+      .creator-inner { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .creator-avatar .ring { width: 200px; height: 200px; }
+      .creator-avatar .inner span { font-size: 3rem; }
+      .creator-interests { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      Class X &middot; CBSE &middot; AI
+    </div>
+    <h1>AI Project Cycle</h1>
+    <p class="subtitle">A complete framework for developing AI projects</p>
+
+    <!-- NAV CARD -->
+    <div class="nav-card">
+      <h2>Explore the 5 Stages</h2>
+      <div class="stage-links">
+        <a href="stage-1.html" class="sl-1">
+          <div class="stage-num">01</div>
+          <div class="stage-info">
+            <h3>Problem Scoping</h3>
+            <p>Identify &amp; understand the problem</p>
+          </div>
+        </a>
+        <a href="stage-2.html" class="sl-2">
+          <div class="stage-num">02</div>
+          <div class="stage-info">
+            <h3>Data Acquisition</h3>
+            <p>Collect accurate &amp; reliable data</p>
+          </div>
+        </a>
+        <a href="stage-3.html" class="sl-3">
+          <div class="stage-num">03</div>
+          <div class="stage-info">
+            <h3>Data Exploration</h3>
+            <p>Interpret, clean &amp; visualize data</p>
+          </div>
+        </a>
+        <a href="stage-4.html" class="sl-4">
+          <div class="stage-num">04</div>
+          <div class="stage-info">
+            <h3>Modelling</h3>
+            <p>Build mathematical AI models</p>
+          </div>
+        </a>
+        <a href="stage-5.html" class="sl-5">
+          <div class="stage-num">05</div>
+          <div class="stage-info">
+            <h3>Evaluation</h3>
+            <p>Test reliability &amp; performance</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13l5 5 5-5"/><path d="M7 6l5 5 5-5"/></svg>
+      <span>About the Creator</span>
+    </div>
+  </section>
+
+  <!-- ═══ CREATOR ═══ -->
+  <section class="creator" id="creator">
+    <div class="creator-inner">
+      <div class="creator-avatar">
+        <div class="ring">
+          <div class="inner"><span>VS</span></div>
+        </div>
+      </div>
+      <div class="creator-content">
+        <h2>Hey, I'm <span>Vaibhav Sharma</span></h2>
+        <div class="tagline">Creator of this AI Project Cycle</div>
+        <p>
+          A curious mind with a deep passion for cinema and the cosmos. As a devoted
+          <strong>cinephile</strong>, I believe every frame tells a story — just like
+          every dataset holds a pattern waiting to be discovered.
+        </p>
+        <p>
+          When I'm not exploring AI and coding, you'll find me gazing at the night sky,
+          fascinated by <strong>space and celestial bodies</strong>. The same wonder
+          that drives me to understand the universe fuels my approach to problem-solving
+          and technology.
+        </p>
+        <div class="creator-interests">
+          <span class="interest"><span class="emoji">🎬</span> Cinephile</span>
+          <span class="interest"><span class="emoji">🌌</span> Space Enthusiast</span>
+          <span class="interest"><span class="emoji">🤖</span> AI &amp; ML</span>
+          <span class="interest"><span class="emoji">🚀</span> Celestial Explorer</span>
+          <span class="interest"><span class="emoji">📖</span> Lifelong Learner</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const c = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const s = Math.random() * 6 + 2;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 20) + 's';
+        p.style.opacity = Math.random() * 0.4 + 0.1;
+        c.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>

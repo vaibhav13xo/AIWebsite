@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 2 — Data Acquisition | AI Project Cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a1a; color: #e0e0e0; line-height: 1.6;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 4px; }
+
+    #particles {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(72,202,228,0.25), transparent);
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.75rem 2rem;
+      background: rgba(10,10,26,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .top-bar a { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .top-bar a:hover { color: #fff; }
+    .top-bar .pip { width: 6px; height: 6px; border-radius: 50%; background: #48cae4; }
+    .top-bar span { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .page-header { margin-bottom: 3rem; }
+    .stage-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1rem; background: rgba(72,202,228,0.2); color: #48cae4; }
+    .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #48cae4; margin-bottom: 0.75rem; }
+    .page-header p { font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 650px; }
+
+    .section-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin: 2.5rem 0 1rem; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; padding: 1rem 1.2rem; background: rgba(255,255,255,0.04); font-weight: 700; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    td { padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.04); color: rgba(255,255,255,0.55); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card-grid.wide { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.75rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; backdrop-filter: blur(4px); }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .card p, .card li { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li::before { content: '\25B8 '; opacity: 0.4; }
+
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.85rem; margin-top: 3rem; transition: color 0.3s; }
+    .back-link:hover { color: #48cae4; }
+
+    @media (max-width: 768px) { .page { padding: 2rem 1.25rem; } .card-grid { grid-template-columns: 1fr; } .top-bar { padding: 0.5rem 1rem; } }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="top-bar">
+    <a href="index.html">&#8592; Home</a>
+    <span>/</span>
+    <div class="pip"></div>
+    <span>Stage 02</span>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="stage-badge">Stage 02</div>
+      <h1>Data Acquisition</h1>
+      <p>Collect accurate and reliable data — the fuel for your AI model.</p>
+    </div>
+
+    <div class="section-title">Training &amp; Testing Data</div>
+    <div class="table-wrap" style="margin-bottom:2.5rem;">
+      <table>
+        <thead><tr><th>Property</th><th>Training Set</th><th>Testing Set</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Use</strong></td><td>Used for training the model</td><td>Used for testing after training</td></tr>
+          <tr><td><strong>Size</strong></td><td>~70% to 80% of total data</td><td>~20% to 30% of total data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Data Features &amp; Big Data</div>
+    <div class="card-grid wide" style="margin-bottom:2.5rem;">
+      <div class="card">
+        <span class="icon">&#x1F4CA;</span>
+        <h3>Data Features</h3>
+        <p>Refers to the type of data you want to collect. E.g., salary amount, increment percentage, bonus, etc.</p>
+      </div>
+      <div class="card">
+        <span class="icon">&#x1F5C4;&#xFE0F;</span>
+        <h3>Big Data — The 3 Vs</h3>
+        <ul>
+          <li><strong>Volume</strong> — Amount of data produced</li>
+          <li><strong>Variety</strong> — Type of data produced</li>
+          <li><strong>Velocity</strong> — Speed of data produced</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">Data Sources</div>
+    <div class="card-grid">
+      <div class="card"><span class="icon">&#x1F441;&#xFE0F;</span><h3>Observations</h3><p>Careful observation yields valuable information. Time-consuming but insightful.</p></div>
+      <div class="card"><span class="icon">&#x1F4CB;</span><h3>Surveys</h3><p>Gather specific information from a sample of people. E.g., census surveys.</p></div>
+      <div class="card"><span class="icon">&#x1F578;&#xFE0F;</span><h3>Web Scraping</h3><p>Collect data from the web using automated technologies. Used for price monitoring, news, etc.</p></div>
+      <div class="card"><span class="icon">&#x1F4E1;</span><h3>Sensors</h3><p>Part of IoT — collect physical data and detect environmental changes.</p></div>
+      <div class="card"><span class="icon">&#x1F4F7;</span><h3>Cameras</h3><p>Capture visual information (images) used as a rich source of raw data.</p></div>
+      <div class="card"><span class="icon">&#x1F50C;</span><h3>API</h3><p>Application Programming Interface — a messenger that takes requests and returns responses. E.g., Twitter API, Google Search API.</p></div>
+    </div>
+
+    <a href="index.html" class="back-link">&#8592; Back to Home</a>
+  </div>
+
+  <script>
+    (function() {
+      const c = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const s = Math.random() * 5 + 2;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 20) + 's';
+        p.style.opacity = Math.random() * 0.3 + 0.1;
+        c.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>

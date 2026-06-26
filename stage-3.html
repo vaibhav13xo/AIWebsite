@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 3 — Data Exploration | AI Project Cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0a0a1a; color: #e0e0e0; line-height: 1.6; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 4px; }
+
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,213,79,0.25), transparent); animation: float linear infinite; }
+    @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+
+    .top-bar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 2rem; background: rgba(10,10,26,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .top-bar a { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .top-bar a:hover { color: #fff; }
+    .top-bar .pip { width: 6px; height: 6px; border-radius: 50%; background: #ffd54f; }
+    .top-bar span { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .page-header { margin-bottom: 3rem; }
+    .stage-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1rem; background: rgba(255,213,79,0.2); color: #ffd54f; }
+    .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #ffd54f; margin-bottom: 0.75rem; }
+    .page-header p { font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 650px; }
+
+    .section-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin: 2.5rem 0 1rem; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.75rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; backdrop-filter: blur(4px); }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .card p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; padding: 1rem 1.2rem; background: rgba(255,255,255,0.04); font-weight: 700; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    td { padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.04); color: rgba(255,255,255,0.55); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.85rem; margin-top: 3rem; transition: color 0.3s; }
+    .back-link:hover { color: #ffd54f; }
+
+    @media (max-width: 768px) { .page { padding: 2rem 1.25rem; } .card-grid { grid-template-columns: 1fr; } .top-bar { padding: 0.5rem 1rem; } }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="top-bar">
+    <a href="index.html">&#8592; Home</a>
+    <span>/</span>
+    <div class="pip"></div>
+    <span>Stage 03</span>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="stage-badge">Stage 03</div>
+      <h1>Data Exploration</h1>
+      <p>Interpret useful information, validate data, and uncover patterns through cleaning and visualization.</p>
+    </div>
+
+    <div class="section-title">Data Cleaning</div>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">Getting rid of commonly found errors and mistakes in a dataset.</p>
+    <div class="card-grid" style="margin-bottom:2.5rem;">
+      <div class="card"><span class="icon">&#x1F4CC;</span><h3>Outliers</h3><p>Data points that exist outside the normal range. Behave differently from the rest of the data.</p></div>
+      <div class="card"><span class="icon">&#x2753;</span><h3>Missing Data</h3><p>NaN values indicating absent data. Handled by eliminating rows or using an Imputer to find the best substitute.</p></div>
+      <div class="card"><span class="icon">&#x26A0;&#xFE0F;</span><h3>Erroneous Data</h3><p>Incorrect data points that fall outside acceptable ranges. Example: a name field containing a number.</p></div>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem;">Example: Erroneous Data</div>
+    <div class="table-wrap" style="margin-bottom:2.5rem;">
+      <table>
+        <thead><tr><th>Student Name</th><th>Class</th></tr></thead>
+        <tbody>
+          <tr><td>Riya George</td><td>X A</td></tr>
+          <tr><td>Joshua Sam</td><td>X A</td></tr>
+          <tr><td>Aparna Binu</td><td>X A</td></tr>
+          <tr><td>Sidhardh V R</td><td>X A</td></tr>
+          <tr><td>Nithila M</td><td style="color:#ff6b6b;">57</td></tr>
+          <tr><td>Athulya M S</td><td>X A</td></tr>
+          <tr><td>Anuja M S</td><td>X B</td></tr>
+          <tr><td>Keerthi Krishnanath</td><td>X B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Data Visualization Techniques</div>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">Visual representations make trends, relationships, and patterns easier to understand and communicate.</p>
+    <div class="card-grid">
+      <div class="card"><span class="icon">&#x1F4C8;</span><h3>Area Graph</h3><p>Line graphs with the area below filled in. Used to show trends over time.</p></div>
+      <div class="card"><span class="icon">&#x1F4CA;</span><h3>Bar Charts</h3><p>Horizontal or vertical bars for discrete numerical comparison across categories.</p></div>
+      <div class="card"><span class="icon">&#x1F4CA;</span><h3>Histogram</h3><p>Visualizes distribution of data over a continuous interval. Shows frequency per bin.</p></div>
+      <div class="card"><span class="icon">&#x1F4C9;</span><h3>Line Graphs</h3><p>Displays quantitative values over time. Best for showing trends and changes.</p></div>
+      <div class="card"><span class="icon">&#x1F535;</span><h3>Scatterplots</h3><p>Shows relationship between two numerical variables using plotted points.</p></div>
+      <div class="card"><span class="icon">&#x1F500;</span><h3>Flow Charts</h3><p>Maps sequential steps of a process using connected symbols.</p></div>
+      <div class="card"><span class="icon">&#x1F967;</span><h3>Pie Charts</h3><p>Shows proportions and percentages between categories as circular segments.</p></div>
+    </div>
+
+    <a href="index.html" class="back-link">&#8592; Back to Home</a>
+  </div>
+
+  <script>
+    (function() {
+      const c = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const s = Math.random() * 5 + 2;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 20) + 's';
+        p.style.opacity = Math.random() * 0.3 + 0.1;
+        c.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>

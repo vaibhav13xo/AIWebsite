@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 1 — Problem Scoping | AI Project Cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a1a; color: #e0e0e0; line-height: 1.6;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 4px; }
+
+    #particles {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,107,0.25), transparent);
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.75rem 2rem;
+      background: rgba(10,10,26,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .top-bar a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.4); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.3s;
+    }
+    .top-bar a:hover { color: #fff; }
+    .top-bar .pip {
+      width: 6px; height: 6px; border-radius: 50%; background: #ff6b6b;
+    }
+    .top-bar span { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    .page {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem;
+    }
+    .page-header {
+      margin-bottom: 3rem;
+    }
+    .stage-badge {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1rem;
+      background: rgba(255,107,107,0.2); color: #ff6b6b;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+      color: #ff6b6b; margin-bottom: 0.75rem;
+    }
+    .page-header p {
+      font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 650px;
+    }
+
+    .section-title {
+      font-size: 1.2rem; font-weight: 700; color: #fff;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .sdg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .sdg-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 1rem; text-align: center;
+      transition: all 0.3s; font-size: 0.82rem; color: rgba(255,255,255,0.6);
+    }
+    .sdg-item .num {
+      display: block; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem;
+    }
+    .sdg-item:hover { transform: scale(1.05); border-color: rgba(255,107,107,0.3); box-shadow: 0 4px 20px rgba(255,107,107,0.15); }
+    .sdg-item:nth-child(1) .num { color: #e5243b; }
+    .sdg-item:nth-child(2) .num { color: #dda63a; }
+    .sdg-item:nth-child(3) .num { color: #4c9f38; }
+    .sdg-item:nth-child(4) .num { color: #c5192d; }
+    .sdg-item:nth-child(5) .num { color: #ff3a21; }
+    .sdg-item:nth-child(6) .num { color: #26bde2; }
+    .sdg-item:nth-child(7) .num { color: #fcc30b; }
+    .sdg-item:nth-child(8) .num { color: #a21942; }
+    .sdg-item:nth-child(9) .num { color: #fd6925; }
+    .sdg-item:nth-child(10) .num { color: #dd1367; }
+    .sdg-item:nth-child(11) .num { color: #fd9d24; }
+    .sdg-item:nth-child(12) .num { color: #bf8b2e; }
+    .sdg-item:nth-child(13) .num { color: #3f7e44; }
+    .sdg-item:nth-child(14) .num { color: #0a97d9; }
+    .sdg-item:nth-child(15) .num { color: #56c029; }
+    .sdg-item:nth-child(16) .num { color: #00689d; }
+    .sdg-item:nth-child(17) .num { color: #19486a; }
+
+    .four-ws {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem;
+    }
+    .ws-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; padding: 1.5rem; text-align: center; transition: all 0.3s;
+    }
+    .ws-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+    .ws-card .letter {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 14px;
+      font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;
+    }
+    .ws-card:nth-child(1) .letter { background: rgba(255,107,107,0.15); color: #ff6b6b; }
+    .ws-card:nth-child(2) .letter { background: rgba(72,202,228,0.15); color: #48cae4; }
+    .ws-card:nth-child(3) .letter { background: rgba(255,213,79,0.15); color: #ffd54f; }
+    .ws-card:nth-child(4) .letter { background: rgba(106,176,76,0.15); color: #6ab04c; }
+    .ws-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .ws-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; padding: 1rem 1.2rem; background: rgba(255,255,255,0.04); font-weight: 700; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    td { padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.04); color: rgba(255,255,255,0.55); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.3); text-decoration: none;
+      font-size: 0.85rem; margin-top: 3rem; transition: color 0.3s;
+    }
+    .back-link:hover { color: #ff6b6b; }
+
+    @media (max-width: 768px) {
+      .page { padding: 2rem 1.25rem; }
+      .sdg-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .four-ws { grid-template-columns: 1fr 1fr; }
+      .top-bar { padding: 0.5rem 1rem; }
+    }
+    @media (max-width: 480px) { .four-ws { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="top-bar">
+    <a href="index.html">&#8592; Home</a>
+    <span>/</span>
+    <div class="pip"></div>
+    <span>Stage 01</span>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="stage-badge">Stage 01</div>
+      <h1>Problem Scoping</h1>
+      <p>Identify and understand the problem you want to solve. The foundation of every great AI project.</p>
+    </div>
+
+    <div class="section-title">Sustainable Development Goals</div>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">17 global goals set by the United Nations to guide problem identification.</p>
+    <div class="sdg-grid">
+      <div class="sdg-item"><span class="num">01</span>No Poverty</div>
+      <div class="sdg-item"><span class="num">02</span>Zero Hunger</div>
+      <div class="sdg-item"><span class="num">03</span>Good Health</div>
+      <div class="sdg-item"><span class="num">04</span>Quality Education</div>
+      <div class="sdg-item"><span class="num">05</span>Gender Equality</div>
+      <div class="sdg-item"><span class="num">06</span>Clean Water &amp; Sanitation</div>
+      <div class="sdg-item"><span class="num">07</span>Affordable &amp; Clean Energy</div>
+      <div class="sdg-item"><span class="num">08</span>Decent Work &amp; Economic Growth</div>
+      <div class="sdg-item"><span class="num">09</span>Industry, Innovation &amp; Infrastructure</div>
+      <div class="sdg-item"><span class="num">10</span>Reduced Inequalities</div>
+      <div class="sdg-item"><span class="num">11</span>Sustainable Cities &amp; Communities</div>
+      <div class="sdg-item"><span class="num">12</span>Responsible Consumption</div>
+      <div class="sdg-item"><span class="num">13</span>Climate Action</div>
+      <div class="sdg-item"><span class="num">14</span>Life Below Water</div>
+      <div class="sdg-item"><span class="num">15</span>Life on Land</div>
+      <div class="sdg-item"><span class="num">16</span>Peace, Justice &amp; Strong Institutions</div>
+      <div class="sdg-item"><span class="num">17</span>Partnerships for the Goals</div>
+    </div>
+
+    <div class="section-title" style="margin-top:3rem;">The 4Ws Problem Canvas</div>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">A framework to deeply understand the problem from four angles.</p>
+    <div class="four-ws">
+      <div class="ws-card"><div class="letter">W</div><h4>Who</h4><p>Who is affected? Identify the stakeholders — both directly and indirectly impacted.</p></div>
+      <div class="ws-card"><div class="letter">W</div><h4>What</h4><p>What is the nature of the problem? Gather evidence to prove the problem exists.</p></div>
+      <div class="ws-card"><div class="letter">W</div><h4>Where</h4><p>Where does the problem arise? Understand the situation, context, and location.</p></div>
+      <div class="ws-card"><div class="letter">W</div><h4>Why</h4><p>Why is this problem worth solving? Define the impact and importance.</p></div>
+    </div>
+
+    <div class="section-title" style="margin-top:3rem;">Problem Statement Template</div>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">Summarize all key findings into one concise template.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:#ff6b6b;">Who</strong> &mdash; Stakeholder</td><td>The person or group affected by the problem.</td></tr>
+          <tr><td><strong style="color:#48cae4;">What</strong> &mdash; Issue / Problem</td><td>The specific problem they face.</td></tr>
+          <tr><td><strong style="color:#ffd54f;">Where</strong> &mdash; Context / Location</td><td>The situation or place where the problem occurs.</td></tr>
+          <tr><td><strong style="color:#6ab04c;">Why</strong> &mdash; Ideal Solution</td><td>How the solution will help the stakeholders.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a href="index.html" class="back-link">&#8592; Back to Home</a>
+  </div>
+
+  <script>
+    (function() {
+      const c = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const s = Math.random() * 5 + 2;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 20) + 's';
+        p.style.opacity = Math.random() * 0.3 + 0.1;
+        c.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 5 — Evaluation | AI Project Cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0a0a1a; color: #e0e0e0; line-height: 1.6; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 4px; }
+
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(187,134,252,0.25), transparent); animation: float linear infinite; }
+    @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+
+    .top-bar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 2rem; background: rgba(10,10,26,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .top-bar a { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .top-bar a:hover { color: #fff; }
+    .top-bar .pip { width: 6px; height: 6px; border-radius: 50%; background: #bb86fc; }
+    .top-bar span { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .page-header { margin-bottom: 3rem; }
+    .stage-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1rem; background: rgba(187,134,252,0.2); color: #bb86fc; }
+    .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #bb86fc; margin-bottom: 0.75rem; }
+    .page-header p { font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 650px; }
+
+    .section-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin: 2.5rem 0 1rem; }
+
+    .metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+    .metric { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 2rem 1.5rem; text-align: center; transition: all 0.3s; }
+    .metric:hover { transform: translateY(-4px); border-color: rgba(187,134,252,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .metric .val { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #bb86fc, #6c5ce7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem; }
+    .metric h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .metric p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+    .formula-box {
+      margin-top: 2.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .formula-box h3 {
+      font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 1rem;
+    }
+    .formula-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem;
+    }
+    .formula-item {
+      text-align: center;
+    }
+    .formula-item .name {
+      font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0.3rem;
+    }
+    .formula-item .expr {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem; font-weight: 600; color: #bb86fc;
+      background: rgba(255,255,255,0.03);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.85rem; margin-top: 3rem; transition: color 0.3s; }
+    .back-link:hover { color: #bb86fc; }
+
+    @media (max-width: 768px) { .page { padding: 2rem 1.25rem; } .metrics { grid-template-columns: 1fr 1fr; } .top-bar { padding: 0.5rem 1rem; } }
+    @media (max-width: 480px) { .metrics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="top-bar">
+    <a href="index.html">&#8592; Home</a>
+    <span>/</span>
+    <div class="pip"></div>
+    <span>Stage 05</span>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="stage-badge">Stage 05</div>
+      <h1>Evaluation</h1>
+      <p>Understand the reliability of your AI model by testing it against real data.</p>
+    </div>
+
+    <div class="section-title">Performance Metrics</div>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">The efficiency of a model is calculated based on these four key parameters.</p>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="val">Accuracy</div>
+        <h4>Accuracy</h4>
+        <p>Percentage of correct predictions out of all observations. The most intuitive measure of model performance.</p>
+      </div>
+      <div class="metric">
+        <div class="val">Precision</div>
+        <h4>Precision</h4>
+        <p>Percentage of true positive cases versus all cases where the prediction is positive.</p>
+      </div>
+      <div class="metric">
+        <div class="val">Recall</div>
+        <h4>Recall</h4>
+        <p>Fraction of positive cases that are correctly identified. Measures how well we find all positives.</p>
+      </div>
+      <div class="metric">
+        <div class="val">F1 Score</div>
+        <h4>F1 Score</h4>
+        <p>Harmonic mean of precision and recall. Ranges between 0 and 1. Balances precision and recall.</p>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <h3>Formulas</h3>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <div class="name">Accuracy</div>
+          <div class="expr">(TP + TN) / (TP + TN + FP + FN)</div>
+        </div>
+        <div class="formula-item">
+          <div class="name">Precision</div>
+          <div class="expr">TP / (TP + FP)</div>
+        </div>
+        <div class="formula-item">
+          <div class="name">Recall</div>
+          <div class="expr">TP / (TP + FN)</div>
+        </div>
+        <div class="formula-item">
+          <div class="name">F1 Score</div>
+          <div class="expr">2 &times; (P &times; R) / (P + R)</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">&#8592; Back to Home</a>
+  </div>
+
+  <script>
+    (function() {
+      const c = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const s = Math.random() * 5 + 2;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 20) + 's';
+        p.style.opacity = Math.random() * 0.3 + 0.1;
+        c.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 4 — Modelling | AI Project Cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0a0a1a; color: #e0e0e0; line-height: 1.6; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 4px; }
+
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(106,176,76,0.25), transparent); animation: float linear infinite; }
+    @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+
+    .top-bar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 2rem; background: rgba(10,10,26,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .top-bar a { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .top-bar a:hover { color: #fff; }
+    .top-bar .pip { width: 6px; height: 6px; border-radius: 50%; background: #6ab04c; }
+    .top-bar span { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .page-header { margin-bottom: 3rem; }
+    .stage-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1rem; background: rgba(106,176,76,0.2); color: #6ab04c; }
+    .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #6ab04c; margin-bottom: 0.75rem; }
+    .page-header p { font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 650px; }
+
+    .section-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin: 2.5rem 0 1rem; }
+
+    .card-grid { display: grid; gap: 1.5rem; }
+    .card-grid.two { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    .card-grid.three { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.75rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; backdrop-filter: blur(4px); }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .card p, .card li { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li::before { content: '\25B8 '; opacity: 0.4; }
+
+    .code-block { margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: rgba(255,255,255,0.03); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+    .tree { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 2rem 1rem; }
+    .tree-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .tree-node { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.75rem 1.25rem; font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.7); text-align: center; transition: all 0.3s; }
+    .tree-node:hover { background: rgba(255,255,255,0.08); transform: scale(1.04); }
+    .tree-node.highlight { background: linear-gradient(135deg, rgba(106,176,76,0.2), rgba(72,202,228,0.2)); border-color: rgba(106,176,76,0.3); color: #fff; }
+    .tree-node.accent1 { border-color: rgba(255,107,107,0.3); color: #ff6b6b; }
+    .tree-node.accent2 { border-color: rgba(72,202,228,0.3); color: #48cae4; }
+    .tree-node.accent3 { border-color: rgba(255,213,79,0.3); color: #ffd54f; }
+    .tree-node.accent4 { border-color: rgba(106,176,76,0.3); color: #6ab04c; }
+    .tree-node.accent5 { border-color: rgba(187,134,252,0.3); color: #bb86fc; }
+    .tree-connector { color: rgba(255,255,255,0.15); font-size: 1.2rem; }
+
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.85rem; margin-top: 3rem; transition: color 0.3s; }
+    .back-link:hover { color: #6ab04c; }
+
+    @media (max-width: 768px) { .page { padding: 2rem 1.25rem; } .top-bar { padding: 0.5rem 1rem; } }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="top-bar">
+    <a href="index.html">&#8592; Home</a>
+    <span>/</span>
+    <div class="pip"></div>
+    <span>Stage 04</span>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="stage-badge">Stage 04</div>
+      <h1>Modelling</h1>
+      <p>Translate data into mathematical representations. The heart of every AI model.</p>
+    </div>
+
+    <div class="section-title">Approaches to AI Modelling</div>
+    <div class="card-grid two" style="margin-bottom:2.5rem;">
+      <div class="card">
+        <span class="icon">&#x2699;&#xFE0F;</span>
+        <h3>Rule Based Approach</h3>
+        <p>Rules are defined by the developer. The machine follows static instructions. Does not adapt to changes in data.</p>
+        <div class="code-block">DATA + RULE &#8594; ANSWER</div>
+      </div>
+      <div class="card">
+        <span class="icon">&#x1F9E0;</span>
+        <h3>Learning Based Approach</h3>
+        <p>The machine learns by itself, adapts to new data, and handles exceptions dynamically.</p>
+        <div class="code-block">DATA &#8594; RULE &#8594; ANSWER <span style="color:#6ab04c;">(Adaptive)</span></div>
+      </div>
+    </div>
+
+    <div class="section-title">Machine Learning Model Types</div>
+    <div class="tree">
+      <div class="tree-row"><div class="tree-node highlight">Machine Learning</div></div>
+      <div class="tree-connector">&#9474;</div>
+      <div class="tree-row">
+        <div class="tree-node accent1">Supervised</div>
+        <div class="tree-node accent2">Unsupervised</div>
+        <div class="tree-node accent5">Reinforcement</div>
+      </div>
+      <div class="tree-connector">&#9474;</div>
+      <div class="tree-row">
+        <div class="tree-node accent3">Classification</div>
+        <div class="tree-node accent3">Regression</div>
+        <div class="tree-node accent4">Clustering</div>
+        <div class="tree-node accent4">Dim. Reduction</div>
+        <div class="tree-node accent5">Trial &amp; Error</div>
+      </div>
+    </div>
+
+    <div class="section-title">Learning Models — Detailed</div>
+    <div class="card-grid three" style="margin-top:1rem;">
+      <div class="card">
+        <span class="icon">&#x1F3F7;&#xFE0F;</span>
+        <h3>Supervised Learning</h3>
+        <p>Trained on <strong>labelled</strong> data. The dataset is known and tagged.</p>
+        <ul>
+          <li><strong>Classification</strong> — Discrete output (e.g., grade A/B/C based on marks)</li>
+          <li><strong>Regression</strong> — Continuous output (e.g., predicting next salary)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">&#x1F9E9;</span>
+        <h3>Unsupervised Learning</h3>
+        <p>Trained on <strong>unlabelled</strong> data. Identifies hidden patterns without prior knowledge.</p>
+        <ul>
+          <li><strong>Clustering</strong> — Groups unknown data by patterns</li>
+          <li><strong>Dimensionality Reduction</strong> — Reduces N-dimensional data for visualization</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">&#x1F3AE;</span>
+        <h3>Reinforcement Learning</h3>
+        <p>An agent learns by <strong>trial and error</strong> using rewards and punishments. Makes sequential decisions.</p>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">&#8592; Back to Home</a>
+  </div>
+
+  <script>
+    (function() {
+      const c = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const s = Math.random() * 5 + 2;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 20) + 's';
+        p.style.opacity = Math.random() * 0.3 + 0.1;
+        c.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>
